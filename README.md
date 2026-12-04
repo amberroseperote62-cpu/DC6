@@ -37,4 +37,16 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 # DC6_Activity
 # DC6_Activity
 # DC6_activity
-# DC6_activity
+
+## Lab 2: Dynamic Routes, Loading, and Error
+
+### 1. Why do we await `params` in Next.js 16?
+In Next.js 16, `params` is passed as a `Promise` rather than a plain object. Awaiting `params` lets Next.js stream parts of a page and resolve route parameters asynchronously on the server instead of blocking the entire render before parameters are read.
+
+### 2. When does `loading.tsx` show, and when does `error.tsx` show?
+`loading.tsx` shows automatically while a route segment (such as an async `page.tsx` waiting on data or a delay) is still loading and rendering. `error.tsx` shows when an uncaught runtime error happens inside that route segment or its child segments, displaying a fallback UI instead of crashing the whole app.
+
+### 3. Why must `error.tsx` start with `"use client"`?
+`error.tsx` acts as a React Error Boundary, which catches errors during rendering and handles interactive recovery on the client (like clicking the **Try again** button to call `retry()`). Because Next.js App Router components are Server Components by default, `"use client"` is required so it runs in the browser as a Client Component.
+
+
