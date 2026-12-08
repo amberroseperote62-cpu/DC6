@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects } from "@/lib/projects";
+import FavoriteButton from "./favorite-button";
 
 export default async function ProjectPage({
   params,
@@ -26,6 +27,7 @@ export default async function ProjectPage({
     <main className="p-8">
       <h1 className="text-3xl font-bold">{project.name}</h1>
       <p className="mt-4">{project.description}</p>
+      <FavoriteButton />
       <Link href="/projects" className="mt-6 inline-block underline">
         Back to projects
       </Link>
