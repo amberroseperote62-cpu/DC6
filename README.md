@@ -52,10 +52,13 @@ In Next.js 16, `params` is passed as a `Promise` rather than a plain object. Awa
 Performance Task 2
 
 1. Which of your files are Client Components, and why?
+
    app/projects/project-search.tsx, app/projects/[slug]/favorite-button.tsx, and app/projects/error.tsx are client Components because they use "use client" for interactive browser state and events like useState, onChange, onClick, and error boundary recovery with retry(). All page and layout files remain Server Components.
 
 2. Why is your /projects page not a Client Component?
+
    Keeping app/projects/page.tsx as a Server Component lets it read the project list on the server, export page metadata, and avoid shipping extra client JavaScript for static parts of the page. Only the interactive search box runs on the client.
 
 3. How does the list get from the server page to the search box?
+
    The Server Component (app/projects/page.tsx) imports projects from lib/projects.ts and passes the array down to the ProjectSearch Client Component as a prop (<ProjectSearch projects={projects} />).
